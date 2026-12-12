@@ -42,6 +42,7 @@ class ConfigError(ValueError):
 
 @dataclass(frozen=True)
 class AgentConfig:
+    local_voice: bool = False
     agent_name: str = "Trợ lý Day 26"
     language: str = "vi"
     greeting: str = ""
@@ -80,6 +81,8 @@ class AgentConfig:
         return explicit or DEFAULT_MODELS.get((kind, provider), "")
 
     def required_providers(self) -> set[str]:
+        if self.local_voice:
+            return set()
         return {self.llm_provider, self.stt_provider, self.tts_provider}
 
     def api_key(self, provider: str) -> str:
@@ -99,6 +102,10 @@ class AgentConfig:
         _check_range(errors, "KB_TOP_K", self.kb_top_k, 1, 20)
         _check_range(errors, "KB_MIN_SCORE", self.kb_min_score, 0.0, 1.0)
 
+        if self.local_voice and not all(
+            (self.llm_model, self.stt_model, self.tts_voice, self.greeting)
+        ):
+            errors.append("Local voice requires model names, a voice and a greeting")
         if not self.agent_name.strip():
             errors.append("AGENT_NAME không được để trống")
         if not self.knowledge_path.is_file():
@@ -116,14 +123,19 @@ class AgentConfig:
 
     def summary(self) -> dict[str, str]:
         """Bảng tóm tắt để in ra màn hình — key đã được che."""
+        llm, stt, tts = (
+            ("ollama", "whisper", "piper")
+            if self.local_voice
+            else (self.llm_provider, self.stt_provider, self.tts_provider)
+        )
         return {
             "agent": f"{self.agent_name} ({self.language})",
             "knowledge": str(self.knowledge_path),
-            "llm": f"{self.llm_provider}:{self.model_for('llm') or 'default'}"
+            "llm": f"{llm}:{self.model_for('llm') or 'default'}"
             + (f" @ {self.llm_base_url}" if self.llm_base_url else ""),
             "llm params": f"temperature={self.llm_temperature}, max_tokens={self.llm_max_tokens}",
-            "stt": f"{self.stt_provider}:{self.model_for('stt') or 'default'}",
-            "tts": f"{self.tts_provider}:{self.model_for('tts') or 'default'} "
+            "stt": f"{stt}:{self.model_for('stt') or 'default'}",
+            "tts": f"{tts}:{self.model_for('tts') or 'default'} "
             f"voice={self.tts_voice} speed={self.tts_speed}",
             "vad": f"stop_secs={self.vad_stop_secs}, confidence={self.vad_confidence}",
             "interruptions": str(self.allow_interruptions),
@@ -152,6 +164,7 @@ def load_config(env: Mapping[str, str] | None = None) -> AgentConfig:
         knowledge = PROJECT_ROOT / knowledge
 
     cfg = AgentConfig(
+        local_voice=_parse_bool(errors, "LOCAL_VOICE", get("LOCAL_VOICE", "false")),
         agent_name=get("AGENT_NAME", "Trợ lý Day 26"),
         language=get("AGENT_LANGUAGE", "vi") or "vi",
         greeting=get("AGENT_GREETING"),

@@ -43,12 +43,18 @@ async def run_bot(transport: BaseTransport, runner_args: RunnerArguments, cfg: A
     kb = KnowledgeBase.from_file(cfg.knowledge_path)
     logger.info("Session {} | KB {} mục | {}", session_id, len(kb), cfg.summary())
 
-    stt = build_stt(cfg)
-    llm = build_llm(cfg, build_system_prompt(cfg))
-    tts = build_tts(cfg)
-    llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg))
+    if cfg.local_voice:
+        from .local import build_local
 
-    context = LLMContext(tools=ToolsSchema(standard_tools=[knowledge_tool_schema()]))
+        stt, llm, tts = build_local(cfg, kb)
+        context = LLMContext()
+    else:
+        stt = build_stt(cfg)
+        llm = build_llm(cfg, build_system_prompt(cfg))
+        tts = build_tts(cfg)
+        llm.register_function(SEARCH_KNOWLEDGE, make_knowledge_handler(kb, cfg))
+
+        context = LLMContext(tools=ToolsSchema(standard_tools=[knowledge_tool_schema()]))
     user_aggregator, assistant_aggregator = LLMContextAggregatorPair(
         context,
         user_params=LLMUserAggregatorParams(

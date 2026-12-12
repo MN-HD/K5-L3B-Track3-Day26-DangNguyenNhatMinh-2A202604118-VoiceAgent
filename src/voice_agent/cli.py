@@ -41,6 +41,19 @@ def cmd_check(args: argparse.Namespace) -> int:
         return 1
     print(f"\n✓ Cấu hình hợp lệ. Knowledge base: {len(kb)} mục.")
     if args.online:
+        if cfg.local_voice:
+            import httpx
+
+            try:
+                reply = httpx.get("http://127.0.0.1:11434/api/tags", timeout=5)
+                reply.raise_for_status()
+                if cfg.llm_model not in {m["name"] for m in reply.json()["models"]}:
+                    print("Missing Ollama model", cfg.llm_model)
+                    return 1
+                print("Ollama ready:", cfg.llm_model)
+            except (httpx.HTTPError, KeyError, ValueError) as exc:
+                print("Ollama check failed", exc)
+                return 1
         failed = 0
         for provider in sorted(cfg.required_providers()):
             ok, detail = ping_provider(cfg, provider)
