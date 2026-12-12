@@ -211,9 +211,19 @@ def cmd_submission_check(args: argparse.Namespace) -> int:
     return 0 if not failed else 1
 
 
+def cmd_latency(args):
+    from .latency import cmd_latency as summarize
+
+    return summarize(args)
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="voice-agent", description="Day 26 Voice Agent hỏi đáp")
     sub = parser.add_subparsers(dest="command", required=True)
+
+    latency = sub.add_parser("latency", help="Mean and p90 for transcript files")
+    latency.add_argument("files", nargs="+")
+    latency.set_defaults(func=cmd_latency)
 
     check = sub.add_parser("check", help="Kiểm tra .env, API key, knowledge base")
     check.add_argument("--online", action="store_true", help="Gọi thử API để xác nhận key")
