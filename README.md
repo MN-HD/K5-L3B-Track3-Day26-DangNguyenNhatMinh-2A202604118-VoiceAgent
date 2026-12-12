@@ -1,3 +1,5 @@
+> **Bài làm cá nhân L3B** · [Báo cáo và video](report/README.md) · [Chạy bằng PhoWhisper, Ollama và Piper](docs/LOCAL.md) · [Kết quả 15 câu](docs/EVALUATION.md)
+
 # Day 26 — Multimodal 2: Voice Agent hỏi đáp
 
 Track 3A / 3B · Voice model & agent
