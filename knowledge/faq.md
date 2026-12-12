@@ -1,34 +1,57 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Sổ tay nộp bài thực hành ngày 26 — lớp L3B
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Nguồn trong kho đề bài, phiên bản 59420c8. Quy định nộp và video theo SUBMISSION.md và TEAM.md. Quy định sử dụng công cụ theo RULES.md. Yêu cầu kỹ thuật theo CHECKPOINTS.md. Điểm và mức trừ theo RUBRIC.md.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Có thể làm cá nhân hay làm chung theo nhóm tối đa mấy người?
+Bạn có thể làm một mình hoặc lập nhóm hai đến ba người. Nhóm bốn người vượt quá giới hạn.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Hạn nộp bài là mấy giờ?
+Hạn nộp là hai mươi ba giờ năm mươi chín phút, giờ Việt Nam, vào ngày làm bài thực hành.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Ai được duyệt gia hạn và tối đa bao lâu?
+Người hướng dẫn có thể gia hạn tối đa bốn mươi tám giờ.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Nộp đường dẫn kho mã nguồn ở đâu?
+Bạn nộp đường dẫn kho mã nguồn trên hệ thống quản lý học tập của chương trình.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Làm nhóm thì từng thành viên có phải tự nộp bài không?
+Có. Từng thành viên phải tự nộp cùng một đường dẫn của nhóm. Ai không nộp sẽ bị tính là chưa nộp bài.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Khi nào cần điền thông tin nhóm?
+Chỉ nhóm hai đến ba người mới cần điền tệp thông tin nhóm. Mỗi người ghi rõ phần việc của mình.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Video trình diễn cần dài bao lâu?
+Bạn cần quay màn hình có âm thanh trong khoảng một đến hai phút.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Video phải thể hiện những tình huống nào?
+Bạn cần cho thấy một câu trả lời đúng theo tài liệu, một lần từ chối câu ngoài phạm vi và một lần bạn ngắt lời trợ lý.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Cần đặt quyền xem video như thế nào?
+Tải video lên Google Drive và cho phép bất kỳ ai có đường liên kết đều xem được. Hãy thử mở liên kết trong cửa sổ ẩn danh.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Liên kết video bị lỗi hoặc không mở được thì mất bao nhiêu điểm?
+Nếu thiếu liên kết hoặc người chấm không xem được video, bạn sẽ mất toàn bộ hai mươi lăm điểm của phần trình diễn.
+
+## Có được dùng trí tuệ nhân tạo để viết mã và tài liệu không?
+Có. Bạn phải khai báo công cụ đã dùng và phần việc được hỗ trợ trong báo cáo. Bạn cũng cần giải thích được bài làm của mình.
+
+## Có được tự tạo số liệu và bản ghi hội thoại không?
+Không. Bạn phải đo thực tế và dùng bản ghi thật. Các mục sử dụng số liệu hoặc hội thoại bịa đặt sẽ bị chấm không điểm.
+
+## Kho kiến thức cần ít nhất bao nhiêu mục?
+Kho kiến thức cần ít nhất mười lăm mục hỏi đáp dựa trên tài liệu thật của chủ đề đã chọn.
+
+## Bộ câu hỏi đánh giá cần bao nhiêu câu ngoài phạm vi?
+Bộ đánh giá cần ít nhất mười lăm câu, trong đó có ít nhất ba câu ngoài phạm vi tài liệu.
+
+## Độ chính xác truy xuất phải đạt bao nhiêu phần trăm?
+Độ chính xác truy xuất phải đạt ít nhất tám mươi phần trăm.
+
+## Phải thử bao nhiêu cấu hình và hỏi mấy câu mỗi lần?
+Bạn cần thử ít nhất ba cấu hình. Với mỗi cấu hình, hãy hỏi cùng một bộ gồm ít nhất năm câu và đo độ trễ thực tế.
+
+## Điểm thưởng tối đa là bao nhiêu?
+Bạn có thể nhận tối đa mười điểm thưởng. Tổng điểm sau khi cộng vẫn không vượt quá một trăm.
+
+## Đặt sai tên kho mã nguồn bị trừ mấy điểm?
+Đặt sai tên kho mã nguồn sẽ bị trừ năm điểm.

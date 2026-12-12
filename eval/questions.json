@@ -1,12 +1,62 @@
 [
-  {"question": "voice agent là cái gì vậy", "expect": "Voice agent là gì?"},
-  {"question": "pipeline cascade hoạt động ra sao", "expect": "Pipeline cascade STT LLM TTS hoạt động như thế nào?"},
-  {"question": "STT là gì", "expect": "Speech-to-Text STT là gì?"},
-  {"question": "tổng hợp giọng nói text to speech", "expect": "Text-to-Speech TTS là gì?"},
-  {"question": "VAD dùng để làm gì", "expect": "VAD phát hiện giọng nói là gì?"},
-  {"question": "do tre cua voice agent", "expect": "Độ trễ latency trong voice agent là gì?"},
-  {"question": "cách giảm độ trễ cho bot", "expect": "Làm sao để giảm độ trễ?"},
-  {"question": "ngắt lời bot khi nó đang nói", "expect": "Barge-in hay ngắt lời là gì?"},
-  {"question": "giá vàng hôm nay bao nhiêu", "expect": null},
-  {"question": "thời tiết Hà Nội ngày mai", "expect": null}
+  {
+    "question": "Nhóm mình có bốn người thì có được làm chung không?",
+    "expect": "Có thể làm cá nhân hay làm chung theo nhóm tối đa mấy người?"
+  },
+  {
+    "question": "Tối nay hạn nộp bài lúc mấy giờ vậy?",
+    "expect": "Hạn nộp bài là mấy giờ?"
+  },
+  {
+    "question": "Thời gian gia hạn tối đa là mấy tiếng vậy ạ?",
+    "expect": "Ai được duyệt gia hạn và tối đa bao lâu?"
+  },
+  {
+    "question": "Em gửi đường dẫn kho mã nguồn ở đâu ạ?",
+    "expect": "Nộp đường dẫn kho mã nguồn ở đâu?"
+  },
+  {
+    "question": "Học phí của khóa học là bao nhiêu tiền?",
+    "expect": null
+  },
+  {
+    "question": "Trưởng nhóm nộp rồi thì từng thành viên còn phải tự nộp không?",
+    "expect": "Làm nhóm thì từng thành viên có phải tự nộp bài không?"
+  },
+  {
+    "question": "video trinh dien dai may phut",
+    "expect": "Video trình diễn cần dài bao lâu?"
+  },
+  {
+    "question": "Em cần quay những tình huống nào trong video?",
+    "expect": "Video phải thể hiện những tình huống nào?"
+  },
+  {
+    "question": "Em phải đặt quyền xem video ra sao?",
+    "expect": "Cần đặt quyền xem video như thế nào?"
+  },
+  {
+    "question": "Em có thể xin cấp lại mật khẩu ở đâu?",
+    "expect": null
+  },
+  {
+    "question": "Em dùng trí tuệ nhân tạo viết mã thì cần khai báo gì?",
+    "expect": "Có được dùng trí tuệ nhân tạo để viết mã và tài liệu không?"
+  },
+  {
+    "question": "kho kien thuc can toi thieu may muc",
+    "expect": "Kho kiến thức cần ít nhất bao nhiêu mục?"
+  },
+  {
+    "question": "Trong bộ câu hỏi đánh giá phải có mấy câu ngoài phạm vi?",
+    "expect": "Bộ câu hỏi đánh giá cần bao nhiêu câu ngoài phạm vi?"
+  },
+  {
+    "question": "Mỗi lần thử cấu hình em phải hỏi ít nhất mấy câu?",
+    "expect": "Phải thử bao nhiêu cấu hình và hỏi mấy câu mỗi lần?"
+  },
+  {
+    "question": "Buổi học tiếp theo diễn ra ở phòng nào?",
+    "expect": null
+  }
 ]
